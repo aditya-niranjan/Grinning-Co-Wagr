@@ -1,26 +1,134 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --fluid-h1: clamp(2.25rem, 5vw + 1rem, 5rem);
+  --fluid-h2: clamp(1.75rem, 3vw + 0.75rem, 3.5rem);
+  --fluid-h3: clamp(1.25rem, 2vw + 0.5rem, 2rem);
+  --fluid-body: clamp(0.938rem, 1vw + 0.5rem, 1.125rem);
+  --fluid-small: clamp(0.813rem, 0.8vw + 0.4rem, 0.938rem);
+  --card-radius: 1.25rem;
+  --motion-duration: 1;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (prefers-reduced-motion: reduce) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --motion-duration: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
+/* ---- Base ---- */
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', sans-serif;
+  background-color: #FFF8F0;
+  color: #1A1A2E;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ---- Custom Cursor (desktop hover devices only) ---- */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active {
+    cursor: none;
+  }
+
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [data-interactive],
+  body.custom-cursor-active input,
+  body.custom-cursor-active select,
+  body.custom-cursor-active textarea {
+    cursor: none;
+  }
+}
+
+/* ---- Custom Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FF8E8E;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6B6B;
+}
+
+/* ---- Marquee pause on hover ---- */
+@media (hover: hover) {
+  .marquee-container:hover .marquee-track {
+    animation-play-state: paused !important;
+  }
+}
+
+/* ---- Snap scroll for testimonials ---- */
+.snap-x-mandatory {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.snap-center {
+  scroll-snap-align: center;
+}
+
+/* Hide scrollbar for testimonials */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- Utility ---- */
+.fluid-h1 { font-size: var(--fluid-h1); }
+.fluid-h2 { font-size: var(--fluid-h2); }
+.fluid-h3 { font-size: var(--fluid-h3); }
+.fluid-body { font-size: var(--fluid-body); }
+.fluid-small { font-size: var(--fluid-small); }
+
+/* ---- Floating paw particles (pure CSS, GPU-composited) ---- */
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  95% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-5vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.floating-paw {
+  animation: float-up 20s linear infinite;
+  will-change: transform, opacity;
 }
